@@ -2,7 +2,6 @@
 
 module Control.Applicative.CombinatorsSpec (spec) where
 
-import Control.Applicative.Combinators
 import Data.Char (isDigit, isLetter)
 import Data.List (intersperse)
 import Data.Maybe (fromJust, fromMaybe, isNothing, maybeToList)
@@ -11,6 +10,8 @@ import Test.Hspec.Megaparsec
 import Test.Hspec.Megaparsec.AdHoc
 import Test.QuickCheck
 import Text.Megaparsec.Char
+
+import Control.Applicative.Combinators
 
 spec :: Spec
 spec = do
@@ -79,7 +80,9 @@ spec = do
         | isDigit ch -> prs_ p s `shouldParse` Right ch
         | otherwise ->
             prs_ p s
-              `shouldFailWith` err 0 (utok ch <> elabel "letter" <> elabel "digit")
+              `shouldFailWith` err
+                0
+                (utok ch <> elabel "letter" <> elabel "digit")
 
   describe "endBy" $ do
     it "works" . property $ \n' c -> do
@@ -170,7 +173,8 @@ spec = do
                 (a + b)
                 (ueof <> etok 'c' <> elabel "letter")
         | s == "c" ->
-            prs_ p s `shouldFailWith` err 1 (ueof <> etok 'c' <> elabel "letter")
+            prs_ p s
+              `shouldFailWith` err 1 (ueof <> etok 'c' <> elabel "letter")
         | head s == 'c' ->
             prs_ p s `shouldParse` ("c", drop 2 s)
         | otherwise ->
@@ -191,7 +195,8 @@ spec = do
                 (a + b)
                 (ueof <> etok 'c' <> elabel "letter")
         | s == "c" ->
-            prs_ p s `shouldFailWith` err 1 (ueof <> etok 'c' <> elabel "letter")
+            prs_ p s
+              `shouldFailWith` err 1 (ueof <> etok 'c' <> elabel "letter")
         | head s == 'c' ->
             prs_ p s `shouldParse` (("c", 'c'), drop 2 s)
         | otherwise ->

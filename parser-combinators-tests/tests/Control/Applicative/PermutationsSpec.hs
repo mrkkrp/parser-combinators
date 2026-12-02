@@ -2,7 +2,6 @@
 
 module Control.Applicative.PermutationsSpec (spec) where
 
-import Control.Applicative.Permutations
 import Control.Monad
 import Data.List
 import Data.Void
@@ -12,6 +11,8 @@ import Test.Hspec.Megaparsec.AdHoc
 import Test.QuickCheck
 import Text.Megaparsec
 import Text.Megaparsec.Char
+
+import Control.Applicative.Permutations
 
 spec :: Spec
 spec = do

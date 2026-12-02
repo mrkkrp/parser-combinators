@@ -4,13 +4,14 @@
 module Control.Monad.Combinators.ExprSpec (spec) where
 
 import Control.Monad
-import Control.Monad.Combinators.Expr
 import Test.Hspec
 import Test.Hspec.Megaparsec
 import Test.Hspec.Megaparsec.AdHoc
 import Test.QuickCheck
 import Text.Megaparsec
 import Text.Megaparsec.Char
+
+import Control.Monad.Combinators.Expr
 
 spec :: Spec
 spec =
