@@ -2,7 +2,6 @@
 
 module Control.Monad.CombinatorsSpec (spec) where
 
-import Control.Monad.Combinators
 import Data.List (intersperse)
 import Data.Maybe (fromJust, isNothing, maybeToList)
 import Test.Hspec
@@ -10,6 +9,8 @@ import Test.Hspec.Megaparsec
 import Test.Hspec.Megaparsec.AdHoc
 import Test.QuickCheck
 import Text.Megaparsec.Char
+
+import Control.Monad.Combinators
 
 spec :: Spec
 spec = do
@@ -129,7 +130,8 @@ spec = do
                 (a + b)
                 (ueof <> etok 'c' <> elabel "letter")
         | s == "c" ->
-            prs_ p s `shouldFailWith` err 1 (ueof <> etok 'c' <> elabel "letter")
+            prs_ p s
+              `shouldFailWith` err 1 (ueof <> etok 'c' <> elabel "letter")
         | head s == 'c' ->
             prs_ p s `shouldParse` ("c", drop 2 s)
         | otherwise ->
@@ -150,7 +152,8 @@ spec = do
                 (a + b)
                 (ueof <> etok 'c' <> elabel "letter")
         | s == "c" ->
-            prs_ p s `shouldFailWith` err 1 (ueof <> etok 'c' <> elabel "letter")
+            prs_ p s
+              `shouldFailWith` err 1 (ueof <> etok 'c' <> elabel "letter")
         | head s == 'c' ->
             prs_ p s `shouldParse` (("c", 'c'), drop 2 s)
         | otherwise ->
