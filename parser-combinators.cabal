@@ -1,54 +1,64 @@
-cabal-version:   2.4
-name:            parser-combinators
-version:         1.3.1
-license:         BSD-3-Clause
-license-file:    LICENSE.md
-maintainer:      Mark Karpov <markkarpov92@gmail.com>
+cabal-version: 2.4
+name: parser-combinators
+version: 1.3.1
+license: BSD-3-Clause
+license-file: LICENSE.md
+maintainer: Mark Karpov <markkarpov92@gmail.com>
 author:
-    Mark Karpov <markkarpov92@gmail.com>
-    Alex Washburn <github@recursion.ninja>
+  Mark Karpov <markkarpov92@gmail.com>
+  Alex Washburn <github@recursion.ninja>
 
-tested-with:     ghc ==9.10.3 ghc ==9.12.4 ghc ==9.14.1
-homepage:        https://github.com/mrkkrp/parser-combinators
-bug-reports:     https://github.com/mrkkrp/parser-combinators/issues
+tested-with:
+  ghc ==9.10.3
+  ghc ==9.12.4
+  ghc ==9.14.1
+
+homepage: https://github.com/mrkkrp/parser-combinators
+bug-reports: https://github.com/mrkkrp/parser-combinators/issues
 synopsis:
-    Lightweight package providing commonly useful parser combinators
+  Lightweight package providing commonly useful parser combinators
 
 description:
-    Lightweight package providing commonly useful parser combinators.
+  Lightweight package providing commonly useful parser combinators.
 
-category:        Parsing
-build-type:      Simple
+category: Parsing
+build-type: Simple
 extra-doc-files:
-    CHANGELOG.md
-    README.md
+  CHANGELOG.md
+  README.md
 
 source-repository head
-    type:     git
-    location: https://github.com/mrkkrp/parser-combinators.git
+  type: git
+  location: https://github.com/mrkkrp/parser-combinators.git
 
 flag dev
-    description: Turn on development settings.
-    default:     False
-    manual:      True
+  description: Turn on development settings.
+  default: False
+  manual: True
 
 library
-    exposed-modules:
-        Control.Applicative.Combinators
-        Control.Applicative.Combinators.NonEmpty
-        Control.Applicative.Permutations
-        Control.Monad.Combinators
-        Control.Monad.Combinators.Expr
-        Control.Monad.Combinators.NonEmpty
-        Control.Monad.Permutations
+  exposed-modules:
+    Control.Applicative.Combinators
+    Control.Applicative.Combinators.NonEmpty
+    Control.Applicative.Permutations
+    Control.Monad.Combinators
+    Control.Monad.Combinators.Expr
+    Control.Monad.Combinators.NonEmpty
+    Control.Monad.Permutations
 
-    default-language: Haskell2010
-    build-depends:    base >=4.15 && <5
+  default-language: Haskell2010
+  build-depends: base >=4.15 && <5
 
-    if flag(dev)
-        ghc-options:
-            -Wall -Werror -Wredundant-constraints -Wpartial-fields
-            -Wunused-packages -haddock -Winvalid-haddock
-
-    else
-        ghc-options: -O2 -Wall
+  if flag(dev)
+    ghc-options:
+      -Wall
+      -Werror
+      -Wredundant-constraints
+      -Wpartial-fields
+      -Wunused-packages
+      -haddock
+      -Winvalid-haddock
+  else
+    ghc-options:
+      -O2
+      -Wall
