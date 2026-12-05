@@ -5,6 +5,12 @@
   discontinued. [PR
   90](https://github.com/mrkkrp/parser-combinators/pull/90).
 
+* `makeExprParser` no longer tries, for every term, the kinds of operators
+  that a level of the table does not have. Expression parsers in the
+  benchmarks allocate up to 61% less and retire up to 39% fewer
+  instructions. [PR
+  94](https://github.com/mrkkrp/parser-combinators/pull/94).
+
 ## Parser combinators 1.3.1
 
 * Compiles with [MicroHs](https://github.com/augustss/MicroHs).
