@@ -59,10 +59,10 @@ applicative-permutations        9922400      18323477  runPermutation defaults
 expr                            3585840       3037239  InfixL
 expr                            3240440       3285261  InfixN
 expr                            4240096       3173127  InfixR
-expr                            4000424       3562065  Postfix
-expr                            3920720       3476608  Prefix
+expr                            3066872       3400667  Postfix
+expr                            3200712       3420536  Prefix
 expr                            5130936       3660753  TernR
-expr                           17074440      14933271  arithmetic
+expr                           17109456      14972184  arithmetic
 expr                            9961160       9930459  levels
 monad                           1280120       1306646  count
 monad                            560152        923045  count' empty
