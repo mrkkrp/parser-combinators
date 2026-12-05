@@ -66,20 +66,15 @@ library
     Control.Monad.Combinators.NonEmpty
     Control.Monad.Permutations
 
-library sample-parser
-  import: shared
-  exposed-modules: SampleParser
-  hs-source-dirs: sample-parser
-  build-depends:
-    containers >=0.5 && <0.9,
-    deepseq >=1.3 && <1.6,
-
 test-suite tests
   import: shared
   type: exitcode-stdio-1.0
   main-is: Spec.hs
   build-tool-depends: hspec-discover:hspec-discover >=2 && <3
-  hs-source-dirs: tests
+  hs-source-dirs:
+    sample-parser
+    tests
+
   other-modules:
     Control.Applicative.Combinators.NonEmptySpec
     Control.Applicative.CombinatorsSpec
@@ -88,22 +83,26 @@ test-suite tests
     Control.Monad.Combinators.NonEmptySpec
     Control.Monad.CombinatorsSpec
     Control.Monad.PermutationsSpec
+    SampleParser
     Test.Combinators
     Test.Permutations
     Test.Utils
 
   build-depends:
     containers >=0.5 && <0.9,
+    deepseq >=1.3 && <1.6,
     hspec >=2 && <3,
     parser-combinators,
     QuickCheck >=2.7 && <2.20,
-    sample-parser,
 
 benchmark bench
   import: shared
   type: exitcode-stdio-1.0
   main-is: Main.hs
-  hs-source-dirs: bench
+  hs-source-dirs:
+    bench
+    sample-parser
+
   other-modules:
     Bench.Applicative
     Bench.Applicative.NonEmpty
@@ -113,12 +112,13 @@ benchmark bench
     Bench.Monad.NonEmpty
     Bench.Monad.Permutations
     Bench.Utils
+    SampleParser
 
   build-depends:
+    containers >=0.5 && <0.9,
     deepseq >=1.3 && <1.6,
     lynceus >=0.0.1 && <0.1,
     parser-combinators,
-    sample-parser,
 
   ghc-options:
     -rtsopts
