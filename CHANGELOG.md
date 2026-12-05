@@ -1,4 +1,4 @@
-## Unreleased
+## Parser combinators 1.4.0
 
 * Moved the test suite into the `parser-combinators` package and made it
   independent of Megaparsec. The `parser-combinators-tests` package is
