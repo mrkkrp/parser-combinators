@@ -56,6 +56,13 @@ data Operator m a
 -- descending precedence. All operators in one list have the same precedence
 -- (but may have different associativity).
 --
+-- An expression cannot mix operators of the same precedence but different
+-- associativity without parentheses, as it would be ambiguous: once an
+-- operator is used, only operators of the same associativity and arity at
+-- that level are accepted. For example, if @+@ is left-associative and @^@
+-- is right-associative at the same level, parsing of @1 + 2 ^ 3@ stops
+-- after @1 + 2@. Similarly, non-associative operators cannot be chained.
+--
 -- Prefix and postfix operators of the same precedence associate to the left
 -- (i.e. if @++@ is postfix increment, then @-2++@ equals @-1@, not @-3@).
 --
