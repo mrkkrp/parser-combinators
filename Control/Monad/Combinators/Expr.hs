@@ -114,26 +114,30 @@ makeExprParser = foldl addPrecLevel
 -- | @addPrecLevel p ops@ adds the ability to parse operators in table @ops@
 -- to parser @p@.
 addPrecLevel :: MonadPlus m => m a -> [Operator m a] -> m a
-addPrecLevel term ops =
-  term' >>= \x -> choice [ras' x, las' x, nas' x, tern' x, return x]
+addPrecLevel term ops = term' >>= foldr alt return infixes
   where
     (ras, las, nas, prefix, postfix, tern) =
       foldr splitOp ([], [], [], [], [], []) ops
-    term' = pTerm (choice prefix) term (choice postfix)
-    ras' = pInfixR (choice ras) term'
-    las' = pInfixL (choice las) term'
-    nas' = pInfixN (choice nas) term'
-    tern' = pTernR (choice tern) term'
+    term' = pTerm prefix term postfix
+    infixes =
+      [pInfixR (choice ras) term' | not (null ras)]
+        ++ [pInfixL (choice las) term' | not (null las)]
+        ++ [pInfixN (choice nas) term' | not (null nas)]
+        ++ [pTernR (choice tern) term' | not (null tern)]
+    alt p k x = p x <|> k x
 {-# INLINEABLE addPrecLevel #-}
 
 -- | @pTerm prefix term postfix@ parses a @term@ surrounded by optional
--- prefix and postfix unary operators. Parsers @prefix@ and @postfix@ are
--- allowed to fail, in which case 'id' is used.
-pTerm :: MonadPlus m => m (a -> a) -> m a -> m (a -> a) -> m a
+-- prefix and postfix unary operators from the given lists. Where no
+-- operator is found, 'id' is used.
+pTerm :: MonadPlus m => [m (a -> a)] -> m a -> [m (a -> a)] -> m a
+pTerm [] term [] = term
+pTerm [] term postfix = term >>= \x -> option x (($ x) <$> choice postfix)
+pTerm prefix term [] = option id (choice prefix) >>= \pre -> pre <$> term
 pTerm prefix term postfix = do
-  pre <- option id prefix
+  pre <- option id (choice prefix)
   x <- term
-  post <- option id postfix
+  post <- option id (choice postfix)
   return . post . pre $ x
 {-# INLINE pTerm #-}
 
