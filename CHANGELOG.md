@@ -1,3 +1,10 @@
+## Unreleased
+
+* Moved the test suite into the `parser-combinators` package and made it
+  independent of Megaparsec. The `parser-combinators-tests` package is
+  discontinued. [PR
+  90](https://github.com/mrkkrp/parser-combinators/pull/90).
+
 ## Parser combinators 1.3.1
 
 * Compiles with [MicroHs](https://github.com/augustss/MicroHs).

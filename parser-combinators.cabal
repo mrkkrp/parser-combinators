@@ -36,16 +36,7 @@ flag dev
   default: False
   manual: True
 
-library
-  exposed-modules:
-    Control.Applicative.Combinators
-    Control.Applicative.Combinators.NonEmpty
-    Control.Applicative.Permutations
-    Control.Monad.Combinators
-    Control.Monad.Combinators.Expr
-    Control.Monad.Combinators.NonEmpty
-    Control.Monad.Permutations
-
+common shared
   default-language: Haskell2010
   build-depends: base >=4.15 && <5
 
@@ -62,3 +53,38 @@ library
     ghc-options:
       -O2
       -Wall
+
+library
+  import: shared
+  exposed-modules:
+    Control.Applicative.Combinators
+    Control.Applicative.Combinators.NonEmpty
+    Control.Applicative.Permutations
+    Control.Monad.Combinators
+    Control.Monad.Combinators.Expr
+    Control.Monad.Combinators.NonEmpty
+    Control.Monad.Permutations
+
+test-suite tests
+  import: shared
+  type: exitcode-stdio-1.0
+  main-is: Spec.hs
+  build-tool-depends: hspec-discover:hspec-discover >=2 && <3
+  hs-source-dirs: tests
+  other-modules:
+    Control.Applicative.Combinators.NonEmptySpec
+    Control.Applicative.CombinatorsSpec
+    Control.Applicative.PermutationsSpec
+    Control.Monad.Combinators.ExprSpec
+    Control.Monad.Combinators.NonEmptySpec
+    Control.Monad.CombinatorsSpec
+    Control.Monad.PermutationsSpec
+    Test.Combinators
+    Test.Parser
+    Test.Permutations
+
+  build-depends:
+    containers >=0.5 && <0.9,
+    hspec >=2 && <3,
+    parser-combinators,
+    QuickCheck >=2.7 && <2.20,
