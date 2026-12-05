@@ -112,18 +112,22 @@ makeExprParser = foldl addPrecLevel
 {-# INLINEABLE makeExprParser #-}
 
 -- | @addPrecLevel p ops@ adds the ability to parse operators in table @ops@
--- to parser @p@.
+-- to parser @p@. Kinds of operators absent from @ops@ are left out rather
+-- than tried for every term.
 addPrecLevel :: MonadPlus m => m a -> [Operator m a] -> m a
-addPrecLevel term ops =
-  term' >>= \x -> choice [ras' x, las' x, nas' x, tern' x, return x]
+addPrecLevel term ops = term' >>= foldr alt return infixes
   where
     (ras, las, nas, prefix, postfix, tern) =
       foldr splitOp ([], [], [], [], [], []) ops
-    term' = pTerm (choice prefix) term (choice postfix)
-    ras' = pInfixR (choice ras) term'
-    las' = pInfixL (choice las) term'
-    nas' = pInfixN (choice nas) term'
-    tern' = pTernR (choice tern) term'
+    term'
+      | null prefix && null postfix = term
+      | otherwise = pTerm (choice prefix) term (choice postfix)
+    infixes =
+      [pInfixR (choice ras) term' | not (null ras)]
+        ++ [pInfixL (choice las) term' | not (null las)]
+        ++ [pInfixN (choice nas) term' | not (null nas)]
+        ++ [pTernR (choice tern) term' | not (null tern)]
+    alt p k x = p x <|> k x
 {-# INLINEABLE addPrecLevel #-}
 
 -- | @pTerm prefix term postfix@ parses a @term@ surrounded by optional

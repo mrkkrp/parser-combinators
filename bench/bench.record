@@ -56,14 +56,14 @@ applicative-permutations        9858400      18176873  intercalateEffect default
 applicative-permutations       22752368      27950993  liftA2
 applicative-permutations       10454936      21679687  runPermutation
 applicative-permutations        9922400      18323477  runPermutation defaults
-expr                            6306000       4969688  InfixL
-expr                            7220816       5276823  InfixN
-expr                            6959952       5106821  InfixR
-expr                            7813368       5479922  Postfix
-expr                            7733664       5367915  Prefix
-expr                            7852232       5615166  TernR
-expr                           27230480      18712277  arithmetic
-expr                           21884920      14183852  levels
+expr                            3585840       3037239  InfixL
+expr                            3240440       3285261  InfixN
+expr                            4240096       3173127  InfixR
+expr                            4000424       3562065  Postfix
+expr                            3920720       3476608  Prefix
+expr                            5130936       3660753  TernR
+expr                           17074440      14933271  arithmetic
+expr                            9961160       9930459  levels
 monad                           1280120       1306646  count
 monad                            560152        923045  count' empty
 monad                           1600088       1372456  count' optional
