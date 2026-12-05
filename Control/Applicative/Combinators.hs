@@ -44,6 +44,13 @@
 -- backtrack in order for the alternative branch of parsing to be tried.
 -- Thus it is the responsibility of the programmer to wrap more complex,
 -- composite parsers in @try@ to achieve correct behavior.
+--
+-- === A note on recursion
+--
+-- Some combinators, e.g. 'sepEndBy', 'manyTill', and 'skipMany', are
+-- defined recursively rather than in terms of 'many' and 'some'. Grammar
+-- builders that require recursion to be explicit, such as @Prod@ from the
+-- Earley library, do not terminate on such combinators.
 module Control.Applicative.Combinators
   ( -- * Re-exports from "Control.Applicative"
     (<|>),
