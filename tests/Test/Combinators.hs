@@ -2,17 +2,6 @@
 {-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE RecordWildCards #-}
 
--- |
--- Module      :  Test.Combinators
--- Copyright   :  © 2017–present Mark Karpov
--- License     :  BSD 3 clause
---
--- Maintainer  :  Mark Karpov <markkarpov92@gmail.com>
--- Stability   :  experimental
--- Portability :  portable
---
--- The spec of the combinators that both "Control.Applicative.Combinators"
--- and "Control.Monad.Combinators" define.
 module Test.Combinators
   ( Combinators (..),
     combinatorsSpec,
@@ -23,7 +12,8 @@ import Data.List (intersperse)
 import Data.Maybe (maybeToList)
 import Test.Hspec
 
-import Test.Parser
+import SampleParser
+import Test.Utils
 
 -- | Implementations of the combinators.
 data Combinators = Combinators

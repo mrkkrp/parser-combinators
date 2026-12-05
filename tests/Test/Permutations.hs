@@ -1,18 +1,6 @@
 {-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE RecordWildCards #-}
 
--- |
--- Module      :  Test.Permutations
--- Copyright   :  © 2017–present Mark Karpov
--- License     :  BSD 3 clause
---
--- Maintainer  :  Mark Karpov <markkarpov92@gmail.com>
--- Stability   :  experimental
--- Portability :  portable
---
--- The spec of the permutation parsers that both
--- "Control.Applicative.Permutations" and "Control.Monad.Permutations"
--- define.
 module Test.Permutations
   ( Permutations (..),
     permutationsSpec,
@@ -26,7 +14,8 @@ import Data.List (intersperse, isPrefixOf)
 import Test.Hspec
 import Test.QuickCheck
 
-import Test.Parser
+import SampleParser
+import Test.Utils
 
 -- | Implementations of the permutation parsers.
 data Permutations f = Permutations

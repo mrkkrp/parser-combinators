@@ -7,7 +7,8 @@ import Test.QuickCheck
 
 import qualified Control.Applicative.Combinators as C
 import Control.Applicative.Combinators.NonEmpty
-import Test.Parser
+import SampleParser
+import Test.Utils
 
 spec :: Spec
 spec = do
