@@ -23,8 +23,12 @@ description:
 
 category: Parsing
 build-type: Simple
+extra-source-files:
+  bench/bench.record
+
 extra-doc-files:
   CHANGELOG.md
+  HACKING.md
   README.md
 
 source-repository head
@@ -39,20 +43,18 @@ flag dev
 common shared
   default-language: Haskell2010
   build-depends: base >=4.15 && <5
+  ghc-options:
+    -O2
+    -Wall
 
   if flag(dev)
     ghc-options:
-      -Wall
       -Werror
       -Wredundant-constraints
       -Wpartial-fields
       -Wunused-packages
       -haddock
       -Winvalid-haddock
-  else
-    ghc-options:
-      -O2
-      -Wall
 
 library
   import: shared
@@ -88,3 +90,29 @@ test-suite tests
     hspec >=2 && <3,
     parser-combinators,
     QuickCheck >=2.7 && <2.20,
+
+benchmark bench
+  import: shared
+  type: exitcode-stdio-1.0
+  main-is: Main.hs
+  hs-source-dirs: bench
+  other-modules:
+    Bench.Applicative
+    Bench.Applicative.NonEmpty
+    Bench.Applicative.Permutations
+    Bench.Expr
+    Bench.Monad
+    Bench.Monad.NonEmpty
+    Bench.Monad.Permutations
+    Bench.Parser
+    Bench.Utils
+
+  build-depends:
+    containers >=0.5 && <0.9,
+    deepseq >=1.3 && <1.6,
+    lynceus >=0.0.1 && <0.1,
+    parser-combinators,
+
+  ghc-options:
+    -rtsopts
+    "-with-rtsopts=-A1g -O1g -C1000 -T"

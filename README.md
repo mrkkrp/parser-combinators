@@ -16,7 +16,8 @@ of `Monad` and `MonadPlus`.
 Issues, bugs, and questions may be reported in [the GitHub issue tracker for
 this project](https://github.com/mrkkrp/parser-combinators/issues).
 
-Pull requests are also welcome.
+Pull requests are also welcome. If you want to contribute to the project,
+you may find [this document](./HACKING.md) helpful.
 
 ## License
 
