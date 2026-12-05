@@ -1,0 +1,103 @@
+# The benchmark record. Run with LYNCEUS_ACCEPT=1 to overwrite.
+#
+# compiler    The compiler the benchmarks were built with, which what
+#             they allocate depends on.
+# processor   The processor the instructions were counted on, which
+#             how many there are depends on, or none.
+#
+# Every other line is a benchmark:
+#
+# group         The group of the benchmark.
+# allocated     The bytes it allocates.
+# instructions  The instructions it retires in user space, or - where
+#               they were not counted.
+# benchmark     The name of the benchmark.
+
+compiler ghc 9.14.2
+processor AMD Ryzen AI 9 HX 370 w/ Radeon 890M
+
+# group                       allocated  instructions  benchmark
+applicative                     1280264       1690451  between
+applicative                    11403032       9111756  choice
+applicative                     3840200       4869235  count
+applicative                     4320464       5175520  count' empty
+applicative                     4000184       4951986  count' optional
+applicative                     3840184       4929223  count' required
+applicative                     4000448       4953903  count' stopped
+applicative                     4000456       4913958  eitherP
+applicative                     1920392       2435626  endBy
+applicative                     1920368       2435622  endBy1
+applicative                     4480128       5241138  manyTill
+applicative                     5047832       6184325  manyTill_
+applicative                     2560152       3239136  option
+applicative                     1920384       2425604  sepBy
+applicative                     6960728       6607617  sepBy empty
+applicative                     1920368       2365604  sepBy1
+applicative                     2880248       3037177  sepEndBy
+applicative                     2880376       3036273  sepEndBy ended
+applicative                     2880232       3037174  sepEndBy1
+applicative                     2880360       3036270  sepEndBy1 ended
+applicative                     5680640       6494493  sepEndBy1 single
+applicative                     1680120       1437280  skipCount
+applicative                      160104        393229  skipMany
+applicative                      480072        759155  skipManyTill
+applicative                      160088        393195  skipSome
+applicative                      480024        759099  skipSomeTill
+applicative                     4480040       5241493  someTill
+applicative                     5047744       6182759  someTill_
+applicative-nonempty            1920416       2434779  endBy1
+applicative-nonempty            1920416       2424758  sepBy1
+applicative-nonempty            2880408       3037195  sepEndBy1
+applicative-nonempty            3840496       4761193  some
+applicative-nonempty            4480088       5241030  someTill
+applicative-permutations       23951632      28916068  ap
+applicative-permutations       12286936      24236234  intercalateEffect
+applicative-permutations        9858400      18176873  intercalateEffect defaults
+applicative-permutations       22752368      27950993  liftA2
+applicative-permutations       10454936      21679687  runPermutation
+applicative-permutations        9922400      18323477  runPermutation defaults
+expr                            6306000       4969688  InfixL
+expr                            7220816       5276823  InfixN
+expr                            6959952       5106821  InfixR
+expr                            7813368       5479922  Postfix
+expr                            7733664       5367915  Prefix
+expr                            7852232       5615166  TernR
+expr                           27230480      18712277  arithmetic
+expr                           21884920      14183852  levels
+monad                           1280120       1306646  count
+monad                            560152        923045  count' empty
+monad                           1600088       1372456  count' optional
+monad                           1280120       1286616  count' required
+monad                           1600104       1372489  count' stopped
+monad                            320128        542390  endBy
+monad                            320120        542358  endBy1
+monad                            640128        844562  many
+monad                            800072       1107484  manyTill
+monad                            800120       1137686  manyTill_
+monad                            320120        527346  sepBy
+monad                            560144        993118  sepBy empty
+monad                            320120        527346  sepBy1
+monad                            320056        537279  sepEndBy
+monad                            320144        537352  sepEndBy ended
+monad                            320032        537251  sepEndBy1
+monad                            320120        537324  sepEndBy1 ended
+monad                            600128        987676  sepEndBy1 single
+monad                            320104        479540  skipCount
+monad                            160104        393229  skipMany
+monad                            160072        643227  skipManyTill
+monad                            160088        393195  skipSome
+monad                            160056        643182  skipSomeTill
+monad                            640120        844540  some
+monad                            800096       1137514  someTill
+monad                            800128       1137634  someTill_
+monad-nonempty                   320120        542352  endBy1
+monad-nonempty                   320120        527340  sepBy1
+monad-nonempty                   320120        537317  sepEndBy1
+monad-nonempty                   640120        844534  some
+monad-nonempty                   800112       1137624  someTill
+monad-permutations             30506240      49584319  ap
+monad-permutations             31709872      46507791  intercalateEffect
+monad-permutations             22007976      30747975  intercalateEffect defaults
+monad-permutations             29247840      42013645  liftA2
+monad-permutations             35221688      51326521  runPermutation
+monad-permutations             26575792      36928626  runPermutation defaults
