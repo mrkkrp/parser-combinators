@@ -9,8 +9,9 @@ import Data.List (elemIndex, isPrefixOf)
 import Test.Hspec
 
 import Control.Applicative.Combinators
+import SampleParser
 import qualified Test.Combinators as T
-import Test.Parser
+import Test.Utils
 
 spec :: Spec
 spec = do

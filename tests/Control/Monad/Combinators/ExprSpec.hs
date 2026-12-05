@@ -7,7 +7,8 @@ import Test.QuickCheck
 
 import Control.Monad.Combinators
 import Control.Monad.Combinators.Expr
-import Test.Parser
+import SampleParser
+import Test.Utils
 
 spec :: Spec
 spec =
