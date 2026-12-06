@@ -1,10 +1,9 @@
 # Parser combinators
 
-[![License BSD3](https://img.shields.io/badge/license-BSD3-brightgreen.svg)](http://opensource.org/licenses/BSD-3-Clause)
+[![License BSD3](https://img.shields.io/badge/license-BSD3-brightgreen.svg)](https://opensource.org/licenses/BSD-3-Clause)
 [![Hackage](https://img.shields.io/hackage/v/parser-combinators.svg?style=flat)](https://hackage.haskell.org/package/parser-combinators)
-[![Stackage Nightly](http://stackage.org/package/parser-combinators/badge/nightly)](http://stackage.org/nightly/package/parser-combinators)
-[![Stackage LTS](http://stackage.org/package/parser-combinators/badge/lts)](http://stackage.org/lts/package/parser-combinators)
-[![CI](https://github.com/mrkkrp/parser-combinators/actions/workflows/ci.yaml/badge.svg)](https://github.com/mrkkrp/parser-combinators/actions/workflows/ci.yaml)
+[![Stackage Nightly](https://www.stackage.org/package/parser-combinators/badge/nightly)](https://www.stackage.org/nightly/package/parser-combinators)
+[![Stackage LTS](https://www.stackage.org/package/parser-combinators/badge/lts)](https://www.stackage.org/lts/package/parser-combinators)
 
 The package provides common parser combinators defined in terms of
 `Applicative` and `Alternative` with no dependencies other than `base`.
